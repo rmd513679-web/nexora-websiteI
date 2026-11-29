@@ -76,6 +76,20 @@ class CoreTests(unittest.TestCase):
         )
 
         tx.sign(private_key, public_key)
+        return tx 
+  
+    def create_transaction_with_keys(
+        self, private_key, public_key, nonce, recipient
+    ):
+        tx = Transaction(
+            sender="temporary",
+            recipient=recipient,
+            amount=100,
+            fee=2,
+            nonce=nonce,
+            timestamp=1000,
+        )
+        tx.sign(private_key, public_key)
         return tx
 
     def test_initial_reward(self):
