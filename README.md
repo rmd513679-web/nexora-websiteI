@@ -1,52 +1,113 @@
-# NEXORA — Native Proof-of-Work Blockchain (Starter)
+NEXORA — Native Proof-of-Work Blockchain
 
-> **Status: experimental prototype / draft. Not production-ready.**
->
-> This repository is a starting point for research and testnet development. It is not audited,
-> does not provide a wallet or peer-to-peer network, and must not be used to hold real funds.
+«Status: Experimental prototype / development planning. Not production-ready.
 
-## Project plan
-- Native coin on a planned independent blockchain
-- Planned maximum supply: **30,000,000 NEXORA**
+NEXORA is an educational and experimental blockchain project. It is not audited and must not be used to store or transfer real funds.»
+
+Project Overview
+
+NEXORA is a planned independent blockchain project with its own native coin, NXR.
+
+- Project name: NEXORA
+- Native coin: NXR
+- Planned maximum supply: 30,000,000 NXR
 - Consensus concept: Proof of Work (PoW)
-- Initial milestone: documentation + a small educational single-process prototype
+- Development stage: Experimental prototype
 
-## Repository map
-- `whitepaper.md` — draft whitepaper
-- `docs/tokenomics.md` — proposed issuance parameters and decisions still needed
-- `docs/roadmap.md` — staged development roadmap
-- `nexora/prototype.py` — educational block/hash/PoW demonstration
-- `tests/test_prototype.py` — basic tests
-- `index.html` — simple project landing page
+The planned supply is a design target. It does not represent an independently audited or production-ready monetary system.
 
-## Important design decisions still open
-1. Coin precision / smallest unit
-2. Block interval and difficulty adjustment
-3. Reward schedule and halving interval
-4. Genesis allocation (recommended: none until transparently specified)
-5. Transaction format, signatures, fee rules and mempool
-6. Peer-to-peer networking and chain synchronization
-7. Reorganization rules, anti-spam protections and denial-of-service limits
-8. Independent security review and legal review
+Current Features
 
-The 30,000,000 figure is a **planned cap**, not an implemented guarantee in this starter.
-A production implementation must enforce the cap in consensus rules and pass adversarial tests.
+- Proof-of-Work block mining demonstration
+- SHA-256 block hashing
+- Block and chain validation
+- Reward and halving calculations
+- Maximum supply validation
+- Ed25519 digital signatures
+- Transaction validation
+- Transaction ID generation
+- Transaction serialization and JSON support
+- Sender nonce validation
+- Duplicate transaction rejection
+- Automated Python tests
+- GitHub Actions CI workflow
+- Bandit and dependency security scanning
+- CodeQL analysis
 
-## Run the educational prototype
-Requires Python 3.10+ on a computer or a compatible Android Python environment.
+Repository Structure
 
-```bash
-python -m unittest discover -s tests -v
-python -m nexora.prototype
-```
+- "blockchain_core.py" — main NEXORA blockchain core
+- "test_blockchain_core.py" — blockchain core tests
+- "transaction.py" — transaction model and validation
+- "test_transaction.py" — transaction tests
+- "transaction_state.py" — transaction nonce and state management
+- "test_transaction_state.py" — transaction state tests
+- "digital_signature.py" — Ed25519 digital signature functions
+- "test_digital_signature.py" — digital signature tests
+- "prototype.py" — educational PoW demonstration
+- "test_prototype (1).py" — prototype tests
+- "requirements.txt" — Python dependencies
+- ".github/workflows/main.yml" — automated testing and security workflow
+- "whitepaper.md" — project whitepaper draft
+- "tokenomics.md" — proposed tokenomics
+- "roadmap.md" — development roadmap
+- "protocol-notes.md" — protocol design notes
+- "index.html" — project website
 
-This prototype mines toy blocks locally. It is **not a complete blockchain**, does not validate
-real transactions, and does not connect to a network.
+Tokenomics — Draft
 
-## Suggested next milestones
-1. Agree and publish the whitepaper parameters.
-2. Build a formal protocol specification and test vectors.
-3. Implement transaction signatures and consensus validation.
-4. Build a local multi-node testnet.
-5. Add wallets only after key handling and transaction rules are reviewed.
-6. Conduct independent security review before any public launch.
+- Planned maximum supply: 30,000,000 NXR
+- Smallest unit: 100,000,000 units per NXR
+- Initial block reward: 50 NXR
+- Planned halving interval: 200,000 blocks
+
+These parameters are experimental design choices and may change after further protocol review.
+
+Run Tests
+
+Requirements:
+
+- Python 3.12
+- Dependencies listed in "requirements.txt"
+
+Install dependencies:
+
+python -m pip install -r requirements.txt
+
+Run the automated tests:
+
+python -m unittest discover -s . -p "test*.py" -v
+
+Run the educational prototype:
+
+python prototype.py
+
+Run the NEXORA blockchain core demonstration:
+
+python blockchain_core.py
+
+Security and Limitations
+
+NEXORA is experimental software.
+
+- No production wallet is provided.
+- No peer-to-peer network is implemented.
+- No public testnet is currently established.
+- No independent security audit has been completed.
+- The code is not suitable for real financial transactions.
+
+Automated tests and security scans do not guarantee that the protocol is secure.
+
+Development Roadmap
+
+1. Complete and review the blockchain core.
+2. Improve transaction and consensus validation.
+3. Expand automated testing.
+4. Finalize the protocol specification.
+5. Develop a local multi-node test environment.
+6. Review wallet and key-management design.
+7. Obtain independent security review before considering any public launch.
+
+---
+
+NEXORA — Experimental Blockchain Development Project.
