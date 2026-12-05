@@ -46,7 +46,7 @@ jobs:
         run: python --version
 
       - name: Compile Python source
-        run: python -m compileall -q blockchain_core.py test_blockchain_core.py digital_signature.py test_digital_signature.py
+        run: python -m compileall -q .
 
       - name: Run NEXORA unit tests
         run: python -m unittest discover -s . -p "test*.py" -v
@@ -70,7 +70,7 @@ jobs:
           python -m pip install bandit pip-audit
 
       - name: Scan NEXORA Python code with Bandit
-        run: bandit -r blockchain_core.py test_blockchain_core.py digital_signature.py test_digital_signature.py -ll
+        run: bandit -r . -ll
 
       - name: Audit project dependencies
         shell: bash
