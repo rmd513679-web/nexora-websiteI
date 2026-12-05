@@ -32,7 +32,7 @@ class TransactionTests(unittest.TestCase):
 
     def test_zero_amount_rejected(self):
         tx = Transaction("Alice", "Bob", 0)
-        self.assertFalse(tx.validate())
+        self.assertFalse(tx.validate_fields())
 
     def test_negative_amount_rejected(self):
         tx = Transaction("Alice", "Bob", -10)
