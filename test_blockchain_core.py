@@ -139,17 +139,17 @@ class CoreTests(unittest.TestCase):
                     block_reward(height, issued)
 
     def test_block_mining_produces_valid_hash(self):
-    block = Block(
-        height=1,
-        timestamp=1000,
-        previous_hash="0" * 64,
-        reward=INITIAL_REWARD,
-    )
+        block = Block(
+            height=1,
+            timestamp=1000,
+            previous_hash="0" * 64,
+            reward=INITIAL_REWARD,
+        )
 
-    mined_hash = block.mine(difficulty=1)
+        mined_hash = block.mine(difficulty=1)
 
-    self.assertEqual(mined_hash, block.calculate_hash())
-    self.assertTrue(mined_hash.startswith("0"))
+        self.assertEqual(mined_hash, block.calculate_hash())
+        self.assertTrue(mined_hash.startswith("0"))
 
     def test_tampering_detected(self):
         chain = NexoraChain(difficulty=1)
