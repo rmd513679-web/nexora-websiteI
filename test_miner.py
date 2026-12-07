@@ -1,7 +1,8 @@
 import unittest
+from unittest.mock import patch
 
 from miner import Miner
-from blockchain_core import Block, INITIAL_REWARD
+from blockchain_core import Block, INITIAL_REWARD, NexoraChain
 
 
 class MinerTests(unittest.TestCase):
@@ -33,6 +34,19 @@ class MinerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             miner.mine("not a block")
 
+    def test_chain_uses_miner_for_genesis_and_new_blocks(self):
+        real_mine = Miner.mine
+
+        with patch.object(
+            Miner,
+            "mine",
+            autospec=True,
+            side_effect=real_mine,
+        ) as mocked_mine:
+            chain = NexoraChain(difficulty=1)
+            chain.mine_block("miner integration test")
+
+        self.assertEqual(mocked_mine.call_count, 2)
 
 if __name__ == "__main__":
     unittest.main()
