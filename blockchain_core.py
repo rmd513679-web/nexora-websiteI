@@ -122,7 +122,8 @@ class NexoraChain:
                 reward=0,
                 note="Prototype genesis; no monetary value",
             )
-            genesis.mine(self.difficulty)
+            from miner import Miner
+            Miner(self.difficulty).mine(genesis)
             self.blocks.append(genesis)
 
     @property
@@ -171,7 +172,8 @@ class NexoraChain:
             transactions=list(transactions),
         )
 
-        block.mine(self.difficulty)
+        from miner import Miner
+        Miner(self.difficulty).mine(block)
         self.blocks.append(block)
         self.issued_supply += reward
 
