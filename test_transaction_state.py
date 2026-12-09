@@ -59,6 +59,7 @@ class TransactionStateTests(unittest.TestCase):
         tx.amount = 999
 
         self.assertFalse(self.state.accept(tx))
+        
         self.assertEqual(self.state.expected_nonce(tx.sender), 1)
     def test_nonce_order_enforced(self):
         tx1 = self.create_signed_transaction(nonce=1)
@@ -92,8 +93,9 @@ class TransactionStateTests(unittest.TestCase):
 
         self.assertTrue(self.state.accept(tx1))
         self.assertTrue(self.state.accept(tx2))
-       self.assertEqual(self.state.expected_nonce(tx1.sender), 2)
-        self.assertEqual(self.state.expected_nonce(tx2.sender), 2)
+       
+    self.assertEqual(self.state.expected_nonce(tx1.sender), 2)
+    self.assertEqual(self.state.expected_nonce(tx2.sender), 2)
 
 if __name__ == "__main__":
     unittest.main()
