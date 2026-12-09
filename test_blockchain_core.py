@@ -264,6 +264,15 @@ class CoreTests(unittest.TestCase):
         block.transactions[0].amount = 500
         self.assertFalse(chain.validate())
 
+    def test_miner_created_blocks_pass_chain_validation(self):
+        chain = NexoraChain(difficulty=1)
+
+        first_block = chain.mine_block("first miner test")
+        second_block = chain.mine_block("second miner test")
+
+        self.assertTrue(first_block.hash.startswith("0"))
+        self.assertTrue(second_block.hash.startswith("0"))
+        self.assertTrue(chain.validate())
 
 if __name__ == "__main__":
     unittest.main()
