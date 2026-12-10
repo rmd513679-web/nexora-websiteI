@@ -66,6 +66,39 @@ class DigitalSignatureTests(unittest.TestCase):
             )
         )
 
+    def test_invalid_private_key_rejected(self):
+        with self.assertRaises(ValueError):
+            sign_message(self.message, "invalid-key")
 
+    def test_non_bytes_message_rejected(self):
+        with self.assertRaises(TypeError):
+            sign_message("invalid message", self.private_key)
+
+        with self.assertRaises(TypeError):
+            verify_signature(
+                "invalid message",
+                "invalid-signature",
+                self.public_key,
+            )
+
+    def test_invalid_signature_rejected(self):
+        self.assertFalse(
+            verify_signature(
+                self.message,
+                "invalid-signature",
+                self.public_key,
+            )
+        )
+
+    def test_invalid_public_key_rejected(self):
+        signature = sign_message(self.message, self.private_key)
+
+        self.assertFalse(
+            verify_signature(
+                self.message,
+                signature,
+                "invalid-public-key",
+            )
+        )
 if __name__ == "__main__":
     unittest.main()
