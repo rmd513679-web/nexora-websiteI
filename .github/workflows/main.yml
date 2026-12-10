@@ -82,7 +82,7 @@ jobs:
             pip-audit .
           else
             echo "No requirements.txt or pyproject.toml found."
-            echo "NEXORA currently uses Python standard-library modules only."
+            echo "No dependency manifest found."
             echo "Dependency audit skipped."
           fi
 
