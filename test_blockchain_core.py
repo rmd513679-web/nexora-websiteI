@@ -274,5 +274,58 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(second_block.hash.startswith("0"))
         self.assertTrue(chain.validate())
 
+    def test_block_mining_rejects_bad_difficulty(self):
+        block = Block(
+            height=1,
+            timestamp=1000,
+            previous_hash="0" * 64,
+            reward=INITIAL_REWARD,
+        )
+
+        for difficulty in [0, 6, True, 1.5]:
+            with self.subTest(difficulty=difficulty):
+                with self.assertRaises(ValueError):
+                    block.mine(difficulty)
+
+    def test_mine_block_rejects_invalid_note(self):
+        chain = NexoraChain(difficulty=1)
+
+        with self.assertRaises(ValueError):
+            chain.mine_block(note=123)
+
+    def test_mine_block_rejects_non_list_transactions(self):
+        chain = NexoraChain(difficulty=1)
+
+        with self.assertRaises(ValueError):
+            chain.mine_block(
+                "invalid transactions",
+                transactions="not a list",
+            )
+
+    def test_mine_block_rejects_invalid_existing_chain(self):
+        chain = NexoraChain(difficulty=1)
+        chain.mine_block("original")
+
+        chain.blocks[1].note = "tampered"
+
+        with self.assertRaises(ValueError):
+            chain.mine_block("new block")
+
+    def test_validate_rejects_negative_nonce(self):
+        chain = NexoraChain(difficulty=1)
+        chain.mine_block("nonce test")
+
+        chain.blocks[1].nonce = -1
+
+        self.assertFalse(chain.validate())
+
+    def test_validate_rejects_issued_supply_mismatch(self):
+        chain = NexoraChain(difficulty=1)
+        chain.mine_block("supply test")
+
+        chain.issued_supply += 1
+
+        self.assertFalse(chain.validate())
+
 if __name__ == "__main__":
     unittest.main()
