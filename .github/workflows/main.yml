@@ -48,8 +48,10 @@ jobs:
       - name: Compile Python source
         run: python -m compileall -q .
 
-      - name: Run NEXORA unit tests
-        run: python -m unittest discover -s . -p "test*.py" -v
+      - name: Run NEXORA unit tests with coverage
+        run: |
+          coverage run --source=blockchain_core,digital_signature,transaction,transaction_state,miner -m unittest discover -s . -p "test*.py" -v
+          coverage report -m
 
   security-scan:
     name: Python Security Scan
