@@ -2,7 +2,12 @@ import unittest
 from unittest.mock import patch
 
 from miner import Miner
-from blockchain_core import Block, INITIAL_REWARD, NexoraChain
+from blockchain_core import (
+    Block,
+    DEMO_DIFFICULTY,
+    INITIAL_REWARD,
+    NexoraChain,
+)
 
 
 class MinerTests(unittest.TestCase):
@@ -22,6 +27,14 @@ class MinerTests(unittest.TestCase):
         self.assertEqual(mined_hash, block.calculate_hash())
         self.assertTrue(mined_hash.startswith("0"))
 
+    def test_default_difficulty(self):
+        miner = Miner()
+
+        self.assertEqual(
+            miner.difficulty,
+            DEMO_DIFFICULTY,
+        )
+    
     def test_invalid_difficulty_rejected(self):
         for difficulty in [0, 6, True, 1.5]:
             with self.subTest(difficulty=difficulty):
