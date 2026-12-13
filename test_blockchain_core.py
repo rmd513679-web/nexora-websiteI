@@ -327,5 +327,17 @@ class CoreTests(unittest.TestCase):
 
         self.assertFalse(chain.validate())
 
+    def test_validate_rejects_empty_chain(self):
+        chain = NexoraChain(difficulty=1)
+        chain.blocks.clear()
+
+        self.assertFalse(chain.validate())
+
+    def test_validate_rejects_invalid_difficulty_after_creation(self):
+        chain = NexoraChain(difficulty=1)
+        chain.difficulty = True
+
+        self.assertFalse(chain.validate())
+
 if __name__ == "__main__":
     unittest.main()
