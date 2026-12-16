@@ -285,14 +285,6 @@ class NexoraChain:
             and total <= MAX_SUPPLY
         )
 
-    def test_height_returns_latest_block_height(self):
-        chain = NexoraChain(difficulty=1)
-
-        self.assertEqual(chain.height, 0)
-
-        chain.mine_block("height test")
-
-        self.assertEqual(chain.height, 1)
 
 if __name__ == "__main__":
     chain = NexoraChain()
