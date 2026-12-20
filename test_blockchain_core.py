@@ -355,6 +355,16 @@ class CoreTests(unittest.TestCase):
         chain.blocks[1].timestamp = -1
 
         self.assertFalse(chain.validate())
-        
+
+    def test_validate_rejects_invalid_previous_hash(self):
+        chain = NexoraChain(difficulty=1)
+        chain.mine_block("previous hash test")
+
+        block = chain.blocks[1]
+        block.previous_hash = "1" * 64
+        block.mine(difficulty=1)
+
+        self.assertFalse(chain.validate())
+    
 if __name__ == "__main__":
     unittest.main()
