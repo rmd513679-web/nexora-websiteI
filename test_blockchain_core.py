@@ -347,6 +347,14 @@ class CoreTests(unittest.TestCase):
         chain.mine_block("height test")
 
         self.assertEqual(chain.height, 1)
+
+    def test_validate_rejects_negative_timestamp(self):
+        chain = NexoraChain(difficulty=1)
+        chain.mine_block("timestamp test")
+
+        chain.blocks[1].timestamp = -1
+
+        self.assertFalse(chain.validate())
         
 if __name__ == "__main__":
     unittest.main()
