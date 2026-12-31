@@ -3,6 +3,7 @@ import unittest
 from blockchain_core import (
     COIN,
     MAX_SUPPLY,
+    MINING_ALLOCATION,
     INITIAL_REWARD,
     HALVING_INTERVAL,
     NexoraChain,
@@ -113,11 +114,17 @@ class CoreTests(unittest.TestCase):
             INITIAL_REWARD // 4,
         )
 
-    def test_partial_reward_at_supply_cap(self):
-        self.assertEqual(block_reward(1, MAX_SUPPLY - 7), 7)
+    def test_partial_reward_at_mining_cap(self):
+    self.assertEqual(
+        block_reward(1, MINING_ALLOCATION - 7),
+        7,
+    )
 
-    def test_no_reward_at_supply_cap(self):
-        self.assertEqual(block_reward(1, MAX_SUPPLY), 0)
+    def test_no_reward_at_mining_cap(self):
+    self.assertEqual(
+        block_reward(1, MINING_ALLOCATION),
+        0,
+    )
 
     def test_negative_supply_rejected(self):
         with self.assertRaises(ValueError):
@@ -163,13 +170,17 @@ class CoreTests(unittest.TestCase):
         chain.blocks.append("not a block")
         self.assertFalse(chain.validate())
 
-    def test_supply_never_exceeds_cap(self):
-        chain = NexoraChain(difficulty=1)
-        for _ in range(5):
-            chain.mine_block("supply test")
+    def test_mining_never_exceeds_allocation(self):
+    chain = NexoraChain(difficulty=1)
 
-        self.assertLessEqual(chain.issued_supply, MAX_SUPPLY)
-        self.assertTrue(chain.validate())
+    for _ in range(5):
+        chain.mine_block("supply test")
+
+    self.assertLessEqual(
+        chain.issued_supply,
+        MINING_ALLOCATION,
+    )
+    self.assertTrue(chain.validate())
 
     def test_zero_reward_after_integer_schedule_ends(self):
         height = 1
@@ -179,21 +190,28 @@ class CoreTests(unittest.TestCase):
 
         self.assertEqual(block_reward(height, 0), 0)
 
-    def test_total_emission_schedule_is_below_20m_due_to_integer_rounding(self):
-        total = 0
-        height = 1
+    def test_total_emission_schedule_is_near_28m(self):
+    total = 0
+    height = 1
 
-        while True:
-            reward = block_reward(height, 0)
+    while True:
+        reward = block_reward(height, 0)
 
-            if reward == 0:
-                break
+        if reward == 0:
+            break
 
-            total += reward * HALVING_INTERVAL
-            height += HALVING_INTERVAL
+        total += reward * HALVING_INTERVAL
+        height += HALVING_INTERVAL
 
-        self.assertLess(total, 20_000_000 * COIN)
-        self.assertGreater(total, 19_999_000 * COIN)
+    self.assertEqual(
+        total,
+        2_799_999_996_920_000,
+    )
+
+    self.assertLessEqual(
+        total,
+        MINING_ALLOCATION,
+    )
 
     def test_bad_difficulty_rejected(self):
         for difficulty in [0, 6, True, 1.5]:
