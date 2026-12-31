@@ -13,9 +13,18 @@ from transaction_state import TransactionState
 
 
 COIN = 100_000_000
+
+# Total NEXORA supply
 MAX_SUPPLY = 30_000_000 * COIN
+
+# Separate allocation limits
+MINING_ALLOCATION = 28_000_000 * COIN
+OWNER_ALLOCATION = 2_000_000 * COIN
+
+# Mining reward schedule
 INITIAL_REWARD = 50 * COIN
-HALVING_INTERVAL = 200_000
+HALVING_INTERVAL = 280_000
+
 DEMO_DIFFICULTY = 2
 
 
@@ -42,14 +51,17 @@ def block_reward(height, already_issued):
     ):
         raise ValueError("issued supply must be a non-negative integer")
 
-    if already_issued >= MAX_SUPPLY:
+    # Mining must never exceed its separate allocation.
+    if already_issued >= MINING_ALLOCATION:
         return 0
 
     reward = INITIAL_REWARD >> (
         (height - 1) // HALVING_INTERVAL
     )
 
-    return min(reward, MAX_SUPPLY - already_issued) if reward > 0 else 0
+    remaining_mining = MINING_ALLOCATION - already_issued
+
+    return min(reward, remaining_mining) if reward > 0 else 0
 
 
 @dataclass
